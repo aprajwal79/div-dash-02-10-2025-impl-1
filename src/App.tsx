@@ -388,17 +388,6 @@ function Dashboard() {
       'maintenance' as const
     ),
     createOptimizedTile(
-      'Pending Periodic',
-      async () => {
-        const counts = await maintenanceCountsApi.getPeriodicStatusCounts(divisionId, selectedUnitId);
-        return counts['Pending'] || 0;
-      },
-      () => periodicMaintenanceApi.getByStatus('Pending', divisionId, undefined, selectedUnitId),
-      Clock,
-      'border-l-yellow-500',
-      'maintenance' as const
-    ),
-    createOptimizedTile(
       'Upcoming Periodic',
       async () => {
         const counts = await maintenanceCountsApi.getPeriodicStatusCounts(divisionId, selectedUnitId);
@@ -444,17 +433,6 @@ function Dashboard() {
       AlertTriangle,
       'border-l-yellow-500',
       'sparepart' as const
-    ),
-    createOptimizedTile(
-      'Out of Stock',
-      async () => {
-        const counts = await sparePartsCountsApi.getStatusCounts(divisionId, selectedUnitId);
-        return counts['Out of Stock'] || 0;
-      },
-      () => sparePartsApi.getByStatus('Out of Stock', divisionId, selectedUnitId),
-      AlertTriangle,
-      'border-l-red-500',
-      'sparepart' as const
     )
   ];
 
@@ -482,7 +460,7 @@ function Dashboard() {
       'equipment' as const
     ),
     createOptimizedTile(
-      'Under Service',
+      'Repair',
       async () => {
         const counts = await equipmentCountsApi.getStatusCounts(divisionId, selectedUnitId);
         return counts['Repair'] || 0;
@@ -490,17 +468,6 @@ function Dashboard() {
       () => equipmentApi.getByStatus('Repair', divisionId, selectedUnitId),
       Wrench,
       'border-l-yellow-500',
-      'equipment' as const
-    ),
-    createOptimizedTile(
-      'Not Working',
-      async () => {
-        const counts = await equipmentCountsApi.getStatusCounts(divisionId, selectedUnitId);
-        return counts['Not Working'] || 0;
-      },
-      () => equipmentApi.getByStatus('Not Working', divisionId, selectedUnitId),
-      AlertTriangle,
-      'border-l-red-500',
       'equipment' as const
     )
   ];
